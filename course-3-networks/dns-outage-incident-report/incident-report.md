@@ -12,8 +12,7 @@ The domain server (203.0.113.2) replied to my computer (192.51.100.15) with an I
 Port 53, which is used for DNS (domain name resolution) service.
 
 **The most likely issue is:**
-The DNS service isn't running on my client's domain server, which is why I keep getting the "port 53 unreachable" response.
-
+The DNS service isn't running on the domain server (203.0.113.2), which is why I keep getting the "port 53 unreachable" response.
 ---
 
 ## Part 2: Analysis of the Data and Cause of the Incident
@@ -28,7 +27,7 @@ The IT team became aware of this incident due to multiple users reporting that t
 The IT department took action by first attempting to access the website themselves, which reproduced the same error. They then ran tcpdump to capture network traffic and analyze the response directly from the domain server.
 
 **Key findings of the investigation:**
-Key findings from the investigation include a repeated ICMP error message from the domain server (203.0.113.2) stating "udp port 53 unreachable." This error was returned consistently across multiple attempts, indicating the issue was not a one-time glitch.
+Key findings from the investigation include a repeated ICMP error message from the domain server (203.0.113.2) stating "udp port 53 unreachable." This error was returned consistently across three attempts, indicating the issue was not a one-time glitch.
 
 **Likely cause of the incident:**
 A likely cause of this incident is that the DNS service on the domain server (203.0.113.2) is not running, which is preventing DNS lookups for the client's website.
